@@ -54,7 +54,7 @@ export default function ScrollyCanvas({ onProgress, onComplete }: ScrollyCanvasP
     const preloadedImages: HTMLImageElement[] = [];
     let isCancelled = false;
 
-    const INITIAL_REQUIRED_FRAMES = 25; // Speed up visual lock screen
+    const INITIAL_REQUIRED_FRAMES = 3; // Speed up visual lock screen
     const CONCURRENCY = 6;
     let nextIndex = 0;
 
@@ -194,7 +194,7 @@ export default function ScrollyCanvas({ onProgress, onComplete }: ScrollyCanvasP
   }, [isReady]);
 
   return (
-    <div ref={containerRef} className="relative h-[500vh] w-full bg-[#030303]">
+    <div ref={containerRef} className="relative h-[150vh] w-full bg-[#030303]">
       {/* Sticky screen container */}
       <div className="sticky top-0 left-0 h-screen w-full overflow-hidden">
         <canvas
@@ -208,7 +208,7 @@ export default function ScrollyCanvas({ onProgress, onComplete }: ScrollyCanvasP
         
         {/* Decorative interface lines */}
         <div className="absolute top-8 left-8 right-8 flex justify-between items-center text-[10px] text-zinc-500 font-mono tracking-widest pointer-events-none mix-blend-difference">
-          <span>CREATIVE DEVELOPER PORTFOLIO</span>
+          <span />
           <span className="flex items-center gap-2">
             <span className="inline-block w-1.5 h-1.5 bg-emerald-500 rounded-full animate-ping" />
             LIVE SCRUB ACTIVE

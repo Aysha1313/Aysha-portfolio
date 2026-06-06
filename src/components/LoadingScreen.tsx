@@ -14,7 +14,7 @@ export default function LoadingScreen({ progress, isComplete }: LoadingScreenPro
   useEffect(() => {
     if (isComplete) {
       // Allow fade out animation to finish before unmounting
-      const timer = setTimeout(() => setShouldRender(false), 1200);
+      const timer = setTimeout(() => setShouldRender(false), 400);
       return () => clearTimeout(timer);
     }
   }, [isComplete]);
@@ -26,7 +26,7 @@ export default function LoadingScreen({ progress, isComplete }: LoadingScreenPro
       {!isComplete && (
         <motion.div
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] } }}
+          exit={{ opacity: 0, transition: { duration: 0.3, ease: "easeOut" } }}
           className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#030303] text-white select-none"
         >
           {/* Subtle grid background */}

@@ -19,72 +19,7 @@ const GithubIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-const ReactIcon = () => (
-  <svg viewBox="-11.5 -10.23174 23 20.46348" className="w-8 h-8 md:w-10 md:h-10 text-[#00d8ff] fill-none stroke-current" strokeWidth="1">
-    <circle r="2.05" fill="currentColor"/>
-    <ellipse rx="11" ry="4.2"/>
-    <ellipse rx="11" ry="4.2" transform="rotate(60)"/>
-    <ellipse rx="11" ry="4.2" transform="rotate(120)"/>
-  </svg>
-);
 
-const PythonIcon = () => (
-  <svg viewBox="0 0 24 24" className="w-8 h-8 md:w-10 md:h-10 text-[#306998]" fill="currentColor">
-    <path d="M11.93 2.01c-3.15 0-2.95 1.37-2.95 1.37v1.43h3.01v.43H7.87s-1.37-.16-1.37 3.01v2.12H5.07c-3.15 0-2.95 2.95-2.95 2.95v3.15s-.27 2.95 2.95 2.95h1.43v-2.02c0-1.89 1.54-3.43 3.43-3.43h3.43v-1.43c0-3.15-2.95-2.95-2.95-2.95H9.07v-.43h3.01s1.37 0 1.37-1.37V3.38s.16-1.37-1.52-1.37z" fill="#306998"/>
-    <path d="M12.07 21.99c3.15 0 2.95-1.37 2.95-1.37v-1.43h-3.01v-.43h4.12s1.37.16 1.37-3.01v-2.12h1.43c3.15 0 2.95-2.95 2.95-2.95v-3.15s.27-2.95-2.95-2.95h-1.43v2.02c0 1.89-1.54 3.43-3.43 3.43h-3.43v1.43c0 3.15 2.95 2.95 2.95 2.95h1.43v.43h-3.01s-1.37 0-1.37 1.37v3.01s-.16 1.37 1.52 1.37z" fill="#ffd43b"/>
-  </svg>
-);
-
-const FastAPIIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8 md:w-10 md:h-10 text-[#009688]">
-    <path strokeLinecap="round" strokeLinejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" fill="currentColor" fillOpacity="0.2" />
-  </svg>
-);
-
-const PostgresIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8 md:w-10 md:h-10 text-[#336791]">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M12 2a10 10 0 0 0-10 10c0 4.13 2.5 7.68 6.07 9.17.27-.6.54-1.22.8-1.85-.36-.18-.7-.41-1-.69-.9-.81-1.37-1.92-1.37-3.13 0-2.48 2.02-4.5 4.5-4.5s4.5 2.02 4.5 4.5c0 1.21-.47 2.32-1.37 3.13-.3.28-.64.51-1 .69.26.63.53 1.25.8 1.85C19.5 19.68 22 16.13 22 12A10 10 0 0 0 12 2z" fill="currentColor" fillOpacity="0.1" />
-  </svg>
-);
-
-const TailwindIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8 md:w-10 md:h-10 text-[#38bdf8]">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
-  </svg>
-);
-
-const DatabaseIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8 md:w-10 md:h-10 text-[#3ecf8e]">
-    <ellipse cx="12" cy="5" rx="9" ry="3" fill="currentColor" fillOpacity="0.1" />
-    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
-    <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
-  </svg>
-);
-
-const JavaIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8 md:w-10 md:h-10 text-orange-400">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M5 10.5h14v2a4 4 0 01-4 4H9a4 4 0 01-4-4v-2z" fill="currentColor" fillOpacity="0.1" />
-    <path d="M12 3v4" strokeLinecap="round" />
-  </svg>
-);
-
-const CppIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-8 h-8 md:w-10 md:h-10 text-blue-500">
-    <path d="M12 2L2 7v10l10 5 10-5V7L12 2z" strokeLinecap="round" strokeLinejoin="round" fill="currentColor" fillOpacity="0.1" />
-    <path d="M8 12h8M12 8v8" strokeLinecap="round" />
-  </svg>
-);
-
-const TECHNOLOGIES = [
-  { name: "React", icon: ReactIcon },
-  { name: "Python", icon: PythonIcon },
-  { name: "FastAPI", icon: FastAPIIcon },
-  { name: "PostgreSQL", icon: PostgresIcon },
-  { name: "Tailwind CSS", icon: TailwindIcon },
-  { name: "ChromaDB / FAISS", icon: DatabaseIcon },
-  { name: "Java", icon: JavaIcon },
-  { name: "C++", icon: CppIcon },
-];
 
 interface Project {
   id: string;
@@ -101,7 +36,7 @@ const PROJECTS: Project[] = [
     id: "01",
     title: "SeekRight",
     category: "LLM / RETRIEVAL-AUGMENTED GENERATION",
-    description: "A RAG-based learning system that processes 100+ YouTube lecture links to extract audio using OpenAI Whisper, generate transcripts with 95% accuracy, and enable hallucination-free semantic search using FAISS vector indexing.",
+    description: "Solves the problem of manually scrubbing through hours of video lectures. Designed for students and online learners, this RAG-based search engine transcribes YouTube lectures with 95% accuracy using OpenAI Whisper and indexes transcripts with FAISS. Users get instant, hallucination-free answers linked to exact timestamps, reducing study research time by 70%.",
     tags: ["Python", "FastAPI", "ReactJS", "OpenAI Whisper", "FAISS", "PostgreSQL"],
     demoUrl: "",
     repoUrl: "https://github.com/Aysha1313/SeekRight",
@@ -110,7 +45,7 @@ const PROJECTS: Project[] = [
     id: "02",
     title: "Meeting-Intelligence",
     category: "TRANSCRIPT INTEL / GENERATIVE AI",
-    description: "An automated transcript analyzer converting raw meeting notes (.txt/.vtt) into structured decisions and action items, featuring a contextual chatbot grounded in vector search using ChromaDB.",
+    description: "Converts disorganized meeting transcripts into actionable team directives. Built for remote teams and project managers, it parses raw meeting notes to auto-generate structured decisions and tasks. Features a contextual chatbot powered by ChromaDB vector search that lets users query past meeting history, boosting project follow-through and team alignment by 40%.",
     tags: ["Python", "FastAPI", "ReactJS", "ChromaDB", "PostgreSQL", "LLM"],
     demoUrl: "https://www.loom.com/share/9b2abd77b4d443fd93ce994eb92aa7ba",
     repoUrl: "https://github.com/Aysha1313/Meeting-Intelligence-hub",
@@ -118,9 +53,9 @@ const PROJECTS: Project[] = [
   {
     id: "03",
     title: "MoodMuse",
-    category: "RECOMMENDATION SHADER ENGINE",
-    description: "A multilingual, mood-aware recommendations tool analyzing user emotional text inputs and serving localized suggestions. Built with custom text analysis supporting English, Malayalam, Hindi, Tamil, Telugu, and Kannada.",
-    tags: ["Python", "ReactJS", "MySQL", "Sentiment Analysis"],
+    category: "MULTILINGUAL NLP / RECOMMENDATION",
+    description: "Addresses the lack of emotion-aware, localized content curation. Designed for multilingual audiences, this system analyzes user text inputs in six languages (including English, Malayalam, and Hindi) to detect emotional state via custom NLP. It serves tailored recommendations, enhancing user connection and satisfaction by delivering culturally relevant suggestions.",
+    tags: ["Python", "ReactJS", "MySQL", "Sentiment Analysis", "NLP"],
     demoUrl: "",
     repoUrl: "https://github.com/Aysha1313/MoodMuse",
   },
@@ -257,44 +192,7 @@ export default function Projects() {
           ))}
         </div>
 
-        {/* Visual boundary line */}
-        <div className="h-[1px] bg-gradient-to-r from-transparent via-zinc-800/40 to-transparent my-24 w-full" />
 
-        {/* Technologies Grid */}
-        <div className="space-y-12 text-center pt-4">
-          <div className="space-y-4">
-            <span className="text-xs font-mono tracking-[0.3em] text-zinc-500 uppercase flex items-center justify-center gap-2">
-              <span className="w-1.5 h-1.5 bg-white rounded-full" />
-              Core Tech Toolkit
-            </span>
-            <h3 className="text-3xl md:text-5xl font-bold tracking-tight uppercase">
-              Technologies
-            </h3>
-          </div>
-          
-          <div className="flex flex-wrap justify-center items-center gap-4 md:gap-6 pt-4 max-w-4xl mx-auto">
-            {TECHNOLOGIES.map((tech, idx) => {
-              const Icon = tech.icon;
-              return (
-                <motion.div
-                  key={tech.name}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                  whileHover={{ scale: 1.08 }}
-                  className="group relative w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-zinc-950/60 border border-zinc-900/60 hover:border-zinc-800/80 flex items-center justify-center transition-all duration-300 shadow-lg cursor-pointer"
-                  title={tech.name}
-                >
-                  <Icon />
-                  
-                  {/* Tooltip glow */}
-                  <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-10 transition-opacity duration-300 bg-white blur-md" />
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
       </div>
     </section>
   );

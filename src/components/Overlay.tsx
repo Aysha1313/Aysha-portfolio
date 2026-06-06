@@ -1,5 +1,4 @@
 "use client";
-
 import { motion, useTransform, MotionValue } from "framer-motion";
 
 interface OverlayProps {
@@ -7,75 +6,53 @@ interface OverlayProps {
 }
 
 export default function Overlay({ scrollYProgress }: OverlayProps) {
-
-  // Section 1: 0% to 20% scroll - Center
-  const s1Opacity = useTransform(scrollYProgress, [0, 0.15, 0.22], [1, 1, 0]);
-  const s1Scale = useTransform(scrollYProgress, [0, 0.22], [1, 0.9]);
-  const s1Y = useTransform(scrollYProgress, [0, 0.22], [0, -60]);
-
-  // Section 2: 52% scroll (Fades in at 45%, peak at 52%, fades out at 68%)
-  const s2Opacity = useTransform(scrollYProgress, [0.45, 0.52, 0.62, 0.68], [0, 1, 1, 0]);
-  const s2Y = useTransform(scrollYProgress, [0.45, 0.52, 0.62, 0.68], [40, 0, 0, -40]);
-
-  // Section 3: 85% scroll (Fades in at 70%, peak at 85%, remains fully visible at 100%)
-  const s3Opacity = useTransform(scrollYProgress, [0.7, 0.85, 1.0], [0, 1, 1]);
-  const s3Y = useTransform(scrollYProgress, [0.7, 0.85, 1.0], [40, 0, 0]);
+  // Hero section transitions: visible at start, fades out as user scrolls past 50%
+  const opacity = useTransform(scrollYProgress, [0, 0.5, 0.95], [1, 1, 0]);
+  const scale = useTransform(scrollYProgress, [0, 0.95], [1, 0.93]);
+  const y = useTransform(scrollYProgress, [0, 0.95], [0, -40]);
 
   return (
     <div className="absolute inset-0 z-10 pointer-events-none">
-      {/* Sticky viewport content */}
-      <div className="sticky top-0 left-0 w-full h-screen overflow-hidden">
+      {/* Viewport content */}
+      <div className="relative w-full h-full flex flex-col items-center justify-center text-center px-6">
         
-        {/* Section 1: Centered */}
+        {/* Main Hero Header */}
         <motion.div
-          style={{ opacity: s1Opacity, scale: s1Scale, y: s1Y }}
-          className="absolute inset-0 flex flex-col items-center justify-center text-center px-6"
+          style={{ opacity, scale, y }}
+          className="max-w-4xl space-y-6 flex flex-col items-center"
         >
-          <div className="max-w-4xl space-y-4">
-            <h1 className="text-5xl md:text-8xl font-bold tracking-tight text-white uppercase select-none">
-              AYSHA FIDHA
-            </h1>
-            <p className="text-lg md:text-2xl font-light tracking-wide text-zinc-300 max-w-2xl mx-auto">
-              Full-Stack Developer & AI Specialist engineering performant, interactive, and visually striking web solutions.
-            </p>
-          </div>
+          {/* Subtle tag */}
+          <span className="text-[10px] md:text-xs font-mono tracking-[0.4em] text-zinc-400 uppercase bg-zinc-900/40 border border-zinc-800 px-3 py-1 rounded-full">
+            Seeking Internship / Full-Time Roles
+          </span>
+          
+          <h1 className="text-5xl md:text-8xl font-bold tracking-tight text-white uppercase select-none font-display">
+            AYSHA FIDHA P.
+          </h1>
+          
+          <h2 className="text-xl md:text-3xl font-medium tracking-wide text-zinc-300 font-sans">
+            Full-Stack Developer &amp; AI Engineer
+          </h2>
+          
+          <p className="text-sm md:text-base font-light leading-relaxed text-zinc-400 max-w-xl mx-auto font-sans">
+            Engineering robust FastAPI backends, intelligent RAG systems with vector databases (FAISS/ChromaDB), and highly performant, responsive React frontends.
+          </p>
         </motion.div>
 
-        {/* Section 2: Left Aligned */}
+        {/* Scroll indicator - only visible at the very top */}
         <motion.div
-          style={{ opacity: s2Opacity, y: s2Y }}
-          className="absolute inset-y-0 left-0 w-full md:w-1/2 flex flex-col justify-center px-8 md:px-24"
+          style={{ 
+            opacity: useTransform(scrollYProgress, [0, 0.15], [1, 0]),
+            y: useTransform(scrollYProgress, [0, 0.15], [0, 20])
+          }}
+          className="absolute bottom-12 flex flex-col items-center gap-2 text-zinc-500 font-mono text-[9px] tracking-[0.3em]"
         >
-          <div className="max-w-lg space-y-6">
-            <div className="w-8 h-[1px] bg-zinc-400" />
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white uppercase select-none leading-none">
-              I CRAFT FLUID <br />
-              FRONTENDS.
-            </h2>
-            <p className="text-base md:text-lg font-light leading-relaxed text-zinc-400">
-              Building interactive user experiences using React, Vite, Tailwind CSS, and Framer Motion. Displaying dynamic data-rich panels with Recharts dashboards and micro-animations.
-            </p>
-          </div>
-        </motion.div>
-
-        {/* Section 3: Right Aligned */}
-        <motion.div
-          style={{ opacity: s3Opacity, y: s3Y }}
-          className="absolute inset-y-0 right-0 w-full md:w-1/2 flex flex-col justify-center items-end px-8 md:px-24 text-right"
-        >
-          <div className="max-w-lg space-y-6 flex flex-col items-end">
-            <div className="w-8 h-[1px] bg-zinc-400" />
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white uppercase select-none leading-none">
-              API DESIGN & <br />
-              INTELLIGENT AI.
-            </h2>
-            <p className="text-base md:text-lg font-light leading-relaxed text-zinc-400 max-w-md">
-              Constructing robust FastAPI architectures, SQLAlchemy ORM databases, and AI configurations incorporating vector storage in ChromaDB/FAISS and semantic search models.
-            </p>
-          </div>
+          <span>SCROLL TO EXPLORE</span>
+          <div className="w-[1px] h-8 bg-gradient-to-b from-zinc-500 to-transparent animate-pulse" />
         </motion.div>
 
       </div>
     </div>
   );
 }
+

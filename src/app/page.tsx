@@ -3,8 +3,10 @@
 import { useEffect, useState } from "react";
 import Lenis from "lenis";
 import ScrollyCanvas from "@/components/ScrollyCanvas";
+import Navbar from "@/components/Navbar";
+import About from "@/components/About";
+import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
-import VideoEdits from "@/components/VideoEdits";
 import LoadingScreen from "@/components/LoadingScreen";
 import Footer from "@/components/Footer";
 
@@ -43,23 +45,36 @@ export default function Home() {
 
   return (
     <main className="relative w-full bg-[#030303]">
+      {/* Frosted Sticky Navigation Bar */}
+      <Navbar />
+
       {/* High-end buffering preloader */}
       <LoadingScreen progress={progress} isComplete={isLoaded} />
       
-      {/* Sticky HTML5 Canvas image scroller (incorporates nested scroll overlays internally) */}
-      <ScrollyCanvas
-        onProgress={setProgress}
-        onComplete={() => setIsLoaded(true)}
-      />
+      {/* Sticky HTML5 Canvas image scroller (occupies 150vh, scroll-out transition) */}
+      <div id="hero">
+        <ScrollyCanvas
+          onProgress={setProgress}
+          onComplete={() => setIsLoaded(true)}
+        />
+      </div>
+      
+      {/* About Me Section */}
+      <About />
+      
+      {/* Scannable Skills/Tech Stack Grid */}
+      <Skills />
       
       {/* Works grid section */}
-      <Projects />
-      
-      {/* Motion Archive Video Grid */}
-      <VideoEdits />
+      <div id="projects">
+        <Projects />
+      </div>
       
       {/* Footer details */}
-      <Footer />
+      <div id="contact">
+        <Footer />
+      </div>
     </main>
   );
 }
+
